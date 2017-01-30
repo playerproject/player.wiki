@@ -1,7 +1,7 @@
 If you are totally new to the Player project, first read the [[Getting started]] page and follow the instructions.
 You should be able to figure out what the Player project is about and install the software by yourself. After that, you should be able to launch some example and test your system.
 
-You surely will want to develop your own programs, make sure that you read the [http://playerstage.sourceforge.net/index.php?src=doc manuals] and [[Tutorials]] related to your problem.
+You surely will want to develop your own programs, make sure that you read the [https://playerproject.github.io/manuals/ manuals] and [[Tutorials]] related to your problem.
 
 If you have a problem even after these steps, it is very likely that you have found a problem somebody else found before (this is especially true if you are not using the SVN version), the Player community is really big.
 
@@ -14,7 +14,7 @@ Below are some tips for reporting bugs and asking questions. The idea is to use 
 
 If you're seeing an error message or strange behavior, perform a search using the exact text or your observations.  Many problems that crop up have solutions within the first few hits.  Often, these answers will even point back to the Player wiki or mailing list archives.  If you can't find an answer within 5 or 10 minutes of searching, move on to the next step.
 
-*'''Check the [http://sourceforge.net/tracker/?group_id=42445&atid=433164 bug list]'''.
+*'''Check the [https://github.com/playerproject/player/issues bug list]'''.
 
 Known bugs, often with patches or workarounds, are generally found there. If you have something to add to an existing bug, add it as a comment to the bug, rather than posting to the mailing lists. Be sure to check for bugs with Any status (i.e., not just Open); you're likely to find your fix in a Closed bug.  
 
