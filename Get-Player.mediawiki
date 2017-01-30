@@ -1,0 +1,87 @@
+==Downloading the source code==
+
+The official download page for all the software of the Player project is located on github:
+*[https://github.com/playerproject/player Official source code]
+
+Instructions to download the latest git version can be found in [[Basic_FAQ#How_do_I_get_the_latest_code.3F | The basic FAQ]].
+
+All the software of the Player project is under the GNU General Public License, downloading, modifying and copying is encouraged (please [[Contributing | contribute]] patches!).
+
+
+===Official Installation guides ===
+*[http://playerstage.sourceforge.net/doc/Player-svn/player/install.html Installation guide for Player on Linux]
+*[[Windows | Installation guide for Player on Windows]]
+*[http://rtv.github.com/Stage/install.html Installation guide for Stage on Linux]
+*[http://playerstage.sourceforge.net/doc/Gazebo-manual-svn-html/install.html Installation guide for Gazebo current on Linux]
+*[http://playerstage.sourceforge.net/doc/Gazebo-manual-cvs-html/install.html Installation guide for Gazebo 0.7 on Linux]
+
+===Unofficial Installation guides ===
+*[http://www.boinkrobotics.com/robotics/ps_tutorial.html Installation guide for Player and Stage on Mac OS X 10.6 using Fink]
+*[http://www.doesnotunderstand.org/wikka.php?wakka=InstallingPlayerAndStageInMacOSX106 Installation guide for Player and Stage on Mac OS X 10.6 using MacPorts]
+*[http://bentham.k2.t.u-tokyo.ac.jp/notebook/?p=247 Installation guide for Player and Stage on Mac OS X 10.5 using MacPorts]
+*[http://sourceforge.net/mailarchive/message.php?msg_id=10258763 Installation guide for Player and Stage on Mac OSX using Fink or DarwinPorts (MacPorts). Also includes installing OpenCV]
+
+
+*[[Local installation | How to install as unprivileged user]]
+*[[Installation instructions for P/S on Mac OS X|Installation instructions for Player/Stage 2.0.x on Mac OS X 10.4.x (Tiger)]] with Fink, including instructions for OpenCV.
+
+==Downloading binary packages==
+
+Some packages are contributed by third parties developers. 
+WARNING! These packages are by no means official! <span style="color:#FF0000">'''We make no guarantees regarding the correctness, completeness or currency of these packages; use at your own risk'''</span>.
+
+=== Debian/Ubuntu packages===
+
+* Requires: Linux Debian/Ubuntu
+* Provides: Player, Stage, Gazebo
+
+For Ubuntu 9.10 or superior go to:
+
+<code>
+<nowiki>
+https://launchpad.net/~thjc/+archive/ppa/
+</nowiki>
+</code>
+
+Click on "Technical Details about this PPA", select your Ubuntu version and then add the generated lines in the Other Software tab in System>Administration>Software Sources.
+
+Note: Using Gazebo from these packages doesn't work for me on Ubuntu 9.10. But using Gazebo compiled from svn rev. 8325 worked fine (with some minor bugs). To avoid compiling Ogre 1.6.4 i used the debian sid packages - [[User:B2ag|B2ag]]
+
+=== Fedora packages ===
+
+* Requires: Fedora 11 or higher
+* Provides: Player, Stage
+
+Player is available directly from Fedora's repositories.  Fedora 11 and up all have packages for the latest Player version that was available during the respective Fedora release cycle.  You can install all of the Player components by running the command:
+
+<pre>
+sudo dnf install player player-devel player-doc player-examples python2-player ruby-player
+</pre>
+
+Stage is also included in Fedora 11 and beyond.  To install all of the Stage components, run the command:
+
+<pre>
+sudo dnf install stage stage-devel stage-playerplugin
+</pre>
+
+===Gentoo packages===
+
+* Requires: Linux Gentoo
+* Provides: Player, Stage, Gazebo
+
+Gentoo ebuilds for Player, Stage and Gazebo can be found here (thanks to Victor Manuel Jaquez Leal):
+
+* http://playerstage.sourceforge.net/doc/packages/gentoo/psg-portage.tar.gz
+
+
+The installation instructions can be found in the Gentoo wiki's [http://gentoo-wiki.com/HOWTO_Install_Gazebo/Player/Stage HOWTO install Gazebo/Player/Stage]
+If you want to use player from within python, you will need player-2.0.3. Otherwise, "import playerc" will fail.
+
+=== Windows ===
+
+* Requires: Windows XP or higher
+* Provides: Player
+
+As of Player 3, all Player releases are also released with Windows installer packages.  The installer is available from [http://sourceforge.net/project/showfiles.php?group_id=42445 SourceForge].  Windows users will need to add the Player bin/ and lib/ directories to the system PATH.
+
+Player needs the pthreads-win32 libraries to function correctly on Windows.  The pthread-vc2 library should be download from the [http://sourceware.org/pthreads-win32/ pthreads-win32] page and also placed on the system PATH.
