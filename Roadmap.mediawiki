@@ -1,0 +1,96 @@
+= Player Development Roadmap =
+Community discussion of features to be added to upcoming releases of player
+
+== Release 2.1 ==
+* Write upgrade guide, see [[Player 2.1 Upgrade]]
+* <s>Interface clean ups</s>
+** <s>Simplify interfaces that have driver specific elements -> change to properties</s>
+** <s>New vector map interface and clean out vector stuff from map interface</s>
+** <s>Polish generic ranger interface</s>
+* <s> Decide solution for leaky queues </s>
+* <s> Bring C++ client library up to date with respect to the C client library. </s>
+* <s> Update remaining 1.6 drivers or remove them, remaining drivers can be updated when someone needs them </s>
+* <s> Change license of libraries to LGPL (with the exception of libplayerdrivers and utils) </s>
+* <s> Move pose structures to use doubles instead of floats.  See [http://sourceforge.net/tracker/index.php?func=detail&aid=1708634&group_id=42445&atid=433164 bug 1708634] for justification. </s>
+* <s> Change all pose information to be 3d. Do we need to formalise where a pose is measured from and record it somewhere? </s>
+* <s> Change static arrays to dynamically allocated arrays </s>
+* <s> Move to subversion </s>
+* <s> Add a light weight passthrough? </s>
+* <s> Facilitate new interface specification.  The user should be able to easily define a new interface, generate XDR bindings, and provide those bindings to other applications, all without modifying <player.h>. </s>
+
+== Release 2.1.1 ==
+* <s> Fix build on OSX </s>
+
+== Release 2.1.2 ==
+* <s>Bugfix release</s>
+
+== Release 3.0 ==
+* Documentation
+** <s>architecture, bumped to later release</s>
+** tutorials
+** See all releases documentation points.
+
+* <s>Build system rework</s>
+** <s> Switch to cmake </s>
+** <s> Native win32 build.</s>
+** <s>Clean up build output. We don't need to see the commands being executed, etc, unless verbose is turned on. The ideal would be seeing what file is being compiled/library is being built only. Then warnings will be easier to spot.</s>
+
+* <s>Interfaces</s>
+** <s>Review units used in the GPS interface</s> Reviewed, will not change.
+** <s>Review/revise ranger interface</s>
+** <s>Deprecate the laser, sonar and ir interfaces (recommend use of the ranger interface for client writers (via lasertoranger, etc) and new drivers, but don't remove the old interfaces yet).</s>
+** <s>Look at what other interfaces can be deprecated (is any of the old audio stuff hanging around, for example?)</s>
+** <s>Delete deprecated mcom interface?</s>
+** <s>Review pluggable interface support</s>
+** <s>Review the several @todo in the player interface, it is 3.00 material?</s>
+** <s>Normalize subtype names (PLAYER_PTZ_REQ_GEOM vs PLAYER_POSITION2D_REQ_GET_GEOM)</s> Not worth the effort
+
+* <s>Normalise geometry requests to be the same and exist for ever driver (with a default of 0,0,0,0,0,0 for drivers that dont need it) - bumped to 4.0</s>
+* <s>Clean up libplayerc swig interactions '''''or''''' write new Python bindings using an alternative system such as SIP or boost.python.</s>
+* <s>Make sure Player is capable of being built without debug (mainly involves changing asserts to proper error checks in drivers).</s>
+
+== Release 3.0.1 ==
+
+* <s>Bugfix/maintenance release</s>
+
+== Release 3.1 ==
+* Add capability requests to drivers
+* Add properties to drivers
+* <s>Build servers.</s>
+* Documentation
+** architecture 
+** tutorials
+
+== Release 3.2 ==
+* Unit tests etc (integrate with CTest?)
+* Provide alternate transport layer with build (ICE, RMI, UDS ... ?).
+* Merge blackboard and property behaviours
+* Add support for multiple server subscriptions to client libs
+* Add multilanguage driver support (probably a C API with a fops type structure for callbacks, then wrapped in standard c++ driver)
+* Clean up duplication in transport layer code.
+* Fix server-side time in message headers.
+
+== Release 4.0 ==
+* Zeroconf
+* deprecate Client libs
+** Add functionality to write all client code easily as a driver
+** Provide 'filter' classes that act in a similar way to the client proxies but for drivers
+* Hide RequestConfigure and Geom in the client libs, call them automatically when needed.
+* Multi language drivers
+* robot data aware middleware
+** Automatic transformation of data into robot coordinates
+** Normalise geometry requests to be the same and exist for ever driver (with a default of 0,0,0,0,0,0 for drivers that dont need it)
+* Remove the laser, sonar and ir interfaces in favour of the ranger interface. Change all drivers to use the ranger interface, and provide rangertolaser, rangertosonar and rangertoir drivers for backwards compatibility of clients.
+
+
+== Future Release Ideas ==
+
+* Improve and fully integrate resource discovery.  We already have publish/subscribe semantics; we're just missing support for location-independent addressing.
+* Facilitate standalone application development, so that people will write more drivers and fewer clients.
+* i18n and unicode support
+* Alternative transport methods. Make Player able to be used as client/server, or as a distributed architecture (see [http://www.is.aist.go.jp/rt/OpenRTM-aist/html-en/ OpenRTM]).  
+* Clean up documentation.  Make sure all config file options are documented, and all configuration requests are listed.
+* Verify all drivers use lengths and angles from config files internally.
+* Compile all drivers a plugin drivers, install to common subdirectory in libdir.  Write parsing code that finds all driver names.  Leave shell drivers in libplayerdrivers
+
+[[Category:Development]]
