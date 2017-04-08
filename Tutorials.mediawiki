@@ -1,5 +1,5 @@
 ==Installing/Configuring==
-*[[Download]]: Directions for how to download and install Player on your platform
+*[[Get Player]]: Directions for how to download and install Player on your platform
 *[[Cross-compiling]]: How to cross-compile Player for ARM Linux from bare metal
 *[[Cross Compile Player with Openembedded and BitBake]]: How to build Player for OpenEmbedded using BitBake
 *[[Cross Compile Player with Gearbox]]: How to build Gearbox with for OpenEmbedded using BitBake
