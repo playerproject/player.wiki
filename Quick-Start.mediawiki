@@ -43,7 +43,7 @@ listening on 6665
 Listening on ports: 6665 
 </pre>
 
-Now player is waiting to service client connections on port 6665. Jump down to [[#Controlling your robot | Controlling your robot]].
+Now player is waiting to service client connections on port 6665. Jump down to "Controlling your robot."
 
 ==Simulated robot (in Stage)==
 
@@ -84,7 +84,7 @@ listening on 6665
 Listening on ports: 6665 
 </pre>
 
-You should get the Stage window, with a single red robot. Now player is awaiting a client connection. Go on to [[Quick_start_guide#Controlling_your_robot | Controlling your robot]].
+You should get the Stage window, with a single red robot. Now player is awaiting a client connection. Go on to "Controlling your robot."
 
 ==Controlling your robot==
 
