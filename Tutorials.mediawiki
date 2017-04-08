@@ -6,7 +6,7 @@
 
 ==Getting Started with Player==
 *[[Getting started]]: Steps to get started using Player in your robot application
-*[[Quick start guide]]: Directions to quickly get Player running in simulation or on a supported robot
+*[[Quick start]]: Directions to quickly get Player running in simulation or on a supported robot
 *[[Key concepts in Player]]: Explains some of the concepts and terminology at the core of Player's operation
 
 ==Using Player==
