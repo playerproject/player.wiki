@@ -4,6 +4,7 @@
 * Users
 ** [[Getting Started]]
 ** [[Get Player]]
+** [[Tutorials]]
 ** [[FAQ]]
 ** [[Windows]]
 * Developers
