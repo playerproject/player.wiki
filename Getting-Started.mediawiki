@@ -48,7 +48,7 @@ You will need to modify the some values or maybe even write your own file, the s
 For more information read the [[Writing configuration files]] tutorial.
 
 If you are using a simulator, you may also want to reference the directions for using simulators with Player:
-*Instructions for Player and Stage can be found in the [[Quick start guide]].
+*Instructions for Player and Stage can be found in the [[Quick start]] guide.
 *Instructions for Player working with Gazebo can be found in [http://gazebosim.org/tutorials?cat=connect_player Gazebo tutorials].
 
 == Testing the Player drivers ==
