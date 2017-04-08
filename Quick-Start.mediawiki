@@ -1,0 +1,112 @@
+Here we give two example configurations: one for a physical robot and one for a simulated robot.
+
+==Physical robot==
+
+You need to write a Player configuration file, usually with the extension .cfg, that instantiates the driver(s) needed to control your robot and tell the driver(s) how to access relevant hardware. The job of the configuration file is to map your physical devices to Player devices.
+
+Several example configuration files are installed (by default) in /usr/local/share/player/config. It's best to start with one of these as a template.
+
+For example, if you have a Pioneer mobile robot with a SICK LMS200 laser range-finder attached, your .cfg file might look like this (if you have different hardware, check the [[Supported devices]] page to see what driver(s) you should use instead):
+
+<pre>
+driver
+(
+  name "p2os"
+  provides ["odometry:::position2d:0"]
+  port "/dev/ttyS0"
+)
+driver
+(
+  name "sicklms200"
+  provides ["laser:0"]
+  port "/dev/ttyS1"
+)
+</pre>
+
+This file instantiates the p2os driver to access the robot's motors. This driver will talk to the robot over the serial port "/dev/ttyS0" and map its motors and encoders to the Player device "position2d:0". This file also instantiates the sicklms200 driver to access the SICK laser over the serial port "/dev/ttyS1" and present it as the Player device "laser:0".
+
+Assuming you named this file pioneer.cfg, you would run player like so (do this on the computer that is connected to the robot and laser; for the Pioneer this is probably the computer that is installed inside the robot):
+
+<pre>
+$ player pioneer.cfg
+Registering driver
+Player v.3.0.2
+
+* Part of the Player/Stage/Gazebo Project [http://playerstage.sourceforge.net].
+* Copyright (C) 2000 - 2009 Brian Gerkey, Richard Vaughan, Andrew Howard,
+* Nate Koenig, and contributors. Released under the GNU General Public License.
+* Player comes with ABSOLUTELY NO WARRANTY.  This is free software, and you
+* are welcome to redistribute it under certain conditions; see COPYING
+* for details.
+
+listening on 6665
+Listening on ports: 6665 
+</pre>
+
+Now player is waiting to service client connections on port 6665. Jump down to [[#Controlling your robot | Controlling your robot]].
+
+==Simulated robot (in Stage)==
+
+Using Player with Stage requires two configuration files: a Stage .world file and a Player .cfg file. The .world file defines the simulated world, telling Stage what kind of sensors and actuators are to be simulated, which background image to load, etc. The .cfg file then maps these simulated devices onto Player devices.
+
+Stage comes with a number of example .world and .cfg files. They are installed (by default) in /usr/local/share/stage/worlds. Try a simple one first:
+
+<pre>
+$ player /usr/local/share/stage/worlds/simple.cfg 
+Registering driver
+Player v.3.0.2
+
+* Part of the Player/Stage/Gazebo Project [http://playerstage.sourceforge.net].
+* Copyright (C) 2000 - 2009 Brian Gerkey, Richard Vaughan, Andrew Howard,
+* Nate Koenig, and contributors. Released under the GNU General Public License.
+* Player comes with ABSOLUTELY NO WARRANTY.  This is free software, and you
+* are welcome to redistribute it under certain conditions; see COPYING
+* for details.
+
+invoking player_driver_init()...
+ Stage driver plugin init
+
+ ** Stage plugin v3.2.2 **
+ * Part of the Player Project [http://playerstage.sourceforge.net]
+ * Copyright 2000-2009 Richard Vaughan, Brian Gerkey and contributors.
+ * Released under the GNU General Public License v2.
+
+success
+ Stage plugin:  6665.simulation.0 is a Stage world
+ [Loading /usr/share/stage/worlds/simple.world][Include pioneer.inc][Include map.inc][Include sick.inc]
+
+ Stage plugin:  6665.position2d.0 is "r0"
+ Stage plugin:  6665.laser.0 is "r0.laser:0"
+ Stage plugin:  6665.speech.0 is "r0"
+ Stage plugin:  6665.graphics2d.0 is "r0"
+ Stage plugin:  6665.graphics3d.0 is "r0"
+listening on 6665
+Listening on ports: 6665 
+</pre>
+
+You should get the Stage window, with a single red robot. Now player is awaiting a client connection. Go on to [[Quick_start_guide#Controlling_your_robot | Controlling your robot]].
+
+==Controlling your robot==
+
+To visualize the robot's sensor data, try the graphical tool playerv. Just like any client program, you can run it either on the same machine where you're running the player server, or on any other machine that has network connectivity to it.
+
+Let's assume that the hostname of the computer running player (for the physical robot, it's the computer attached to the robot; for the simulated robot, it's the computer where you're running the simulation) is marvin, and that you want to run playerv on your desktop machine. Then you would do something like this:
+
+<pre>
+$ playerv -h marvin --position2d --laser
+</pre>
+
+You should get a window that shows you the robot (it's the box in the middle) with laser data (blue polyline). The robot's front end points to the right in this window.
+
+To drive the robot around, choose the menu option Devices->position2d:0->Command. A little crosshair will appear on the robot; click and drag it right and left to move the robot forward and backward (drag it up and down to turn left and right).
+
+Ok, so you can teleoperate the robot; how about autonomous control? De-select the Devices->position2d:0->Command option in the menu, so that playerv will stop sending commands to the robot. Then try the laserobstacleavoid program (it doesn't get installed; you can find it compiled where you built player, in examples/libplayerc++):
+<pre>
+$ laserobstacleavoid
+</pre>
+
+The robot should start wandering around, using the laser to avoid obstacles. You should see the laser data changing in playerv. Ctrl-C to exit randomwalk, which will stop the robot. Ctrl-C to exit player.
+
+==Writing your own control program==
+
+To do anything interesting with your robot, you need to write your client program. Doing so is pretty straightforward, especially if you use of the existing [http://playerstage.sourceforge.net/doc/Player-svn/player/group__clientlibs.html Client Libraries]. These libraries handle all the socket and data-packing details and present you with an API that lets you easily get at the sensor data and send actuator commands. Read through the documentation for the library that you choose, and start with example program as a template.
