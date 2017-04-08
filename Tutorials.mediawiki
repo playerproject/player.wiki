@@ -14,7 +14,6 @@
 *[[Using cameras and blobfinders]]: How to use cameras and blobfinders from a Player client program
 *[[Handling maps]]: How to work with map data in Player
 *[[Data logging]]: How to log sensor data to files and play the data back
-*[[Gazebo Including new materials]]: How to include new materials in Gazebo
 *[[High Speed Lidar]]: How to use a SICK lidar in high-speed mode
 *[[Robot Navigation]]: Using Player to help a robot navigate through its environment 
 *[[Robot SLAM]]: Using Player to do Simultaneous Localization And Mapping (SLAM)
