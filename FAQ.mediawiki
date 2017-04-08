@@ -171,4 +171,4 @@ or extensions to existing interfaces.   If you would like to add a new
 interface, you have two options: create a plugin interface or add a 
 new interface definition to player.  For custom applications, it's
 better to create a plugin interface.  If the interface needs to be
-integrated into player, you can follow the instructions at [[Writing_a_Player_interface]]
+integrated into player, you can follow the instructions at [[Writing a Player interface]]
