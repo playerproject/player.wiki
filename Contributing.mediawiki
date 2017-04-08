@@ -1,0 +1,33 @@
+The Player project welcomes community contributions, especially well written patches that apply cleanly to git. If you want to contribute but are not sure where to start have a look at the issue tracker, or help improve the documentation (be it the Wiki, the [http://playerstage.sourceforge.net/index.php?src=doc manual], or a contributed [[Tutorials |tutorial]]).
+
+In addition to the Wiki, the Player [https://sourceforge.net/mail/?group_id=42445 mailing lists] are friendly places to get info and ask questions if anything is unclear.
+
+== Code contribution ==
+As an open source project, licensing of contributions is important. Here are the requirements for contributions to Player.
+
+# You must have the '''right to contribute the code''' under the given license (either as author of the work or through a license given to you)
+# All contributed source files '''must contain a suitable copyright header''' at the top of them. Have a look at the templates in the top level of the source distribution for examples, or existing source files.
+# Contributions of '''examples''' must be under a '''BSD''' or similar license.
+# Contributions of '''drivers''' or '''utilities''' must be a '''GPL''' compatible license (LGPL fulfils this). Currently Player still uses the GPL v2.
+# All other contributions of code must be '''LGPL''' compatible.
+# Contributions should be '''tested''' for errors and functionality before they are submitted.
+
+These guidelines are in place to:
+# Keep things simple and orderly
+# Maximize the usefulness of the Player project, while still encouraging contribution of features and fixes.
+
+Once you have a patch that you feel you would like to contribute, submit it to the [https://github.com/playerproject/player/issues Issues] tracker on Player's GitHub project page.
+
+==Where to Start==
+If you're interested in contributing to the Player project but don't know where to start, don't worry.  There are plenty of things that can be improved, and we're always looking for contributers to do so!
+
+=== Drivers ===
+If you have access to a useful device that Player doesn't support, consider writing and contributing a new [[Writing a Player driver | driver]] for it.  If you've got a slick new planning algorithm, you can turn that into a driver too.
+
+=== Roadmap ===
+The goals for Player's future development are all laid out on the [[Roadmap]] page.  Feel free to jump in and tackle one of the bulletpoints for the next release (or a previous release we missed!)
+
+=== Documentation ===
+Developing software is pointless if people can't figure out how to use it.  Player has lots of documentation on the [[Documentation | Wiki]], as well as doxygen-generated documentation on the Player [http://playerstage.sourceforge.net/doc/Player-svn/player/ Web site].  Editing pages for correctness, adding missing documentation about features, or adding new tutorials and how-to's are all useful to the community at large.
+
+[[Category:Development]]
