@@ -1,0 +1,78 @@
+==Installing/Configuring==
+*[[Download]]: Directions for how to download and install Player on your platform
+*[[Cross-compiling]]: How to cross-compile Player for ARM Linux from bare metal
+*[[Cross Compile Player with Openembedded and BitBake]]: How to build Player for OpenEmbedded using BitBake
+*[[Cross Compile Player with Gearbox]]: How to build Gearbox with for OpenEmbedded using BitBake
+
+==Getting Started with Player==
+*[[Getting started]]: Steps to get started using Player in your robot application
+*[[Quick start guide]]: Directions to quickly get Player running in simulation or on a supported robot
+*[[Key concepts in Player]]: Explains some of the concepts and terminology at the core of Player's operation
+
+==Using Player==
+*[[Writing configuration files]]: How to write Player configuration files to support different types of hardware
+*[[Using cameras and blobfinders]]: How to use cameras and blobfinders from a Player client program
+*[[Handling maps]]: How to work with map data in Player
+*[[Data logging]]: How to log sensor data to files and play the data back
+*[[Gazebo Including new materials]]: How to include new materials in Gazebo
+*[[High Speed Lidar]]: How to use a SICK lidar in high-speed mode
+*[[Robot Navigation]]: Using Player to help a robot navigate through its environment 
+*[[Robot SLAM]]: Using Player to do Simultaneous Localization And Mapping (SLAM)
+*[[Guile driver]]: Using Player's Guile driver to enable Scheme language support
+*[http://playerstage.sourceforge.net/doc/Player-svn/player/group__drivers.html Player Driver List]: List of all drivers available in Player
+*[http://playerstage.sourceforge.net/doc/Player-svn/player/group__utils.html Player Utility List]: List of utility programs that come with Player
+
+
+*[http://www-users.cs.york.ac.uk/~jowen/player/playerstage-manual.html Player/Stage v3 manual for beginners by Jennifer Owen]: For users of Player 3.0.2 and Stage 3.2.2
+*[http://playerstage.sourceforge.net/doc/playerstage_instructions_2.0.pdf Comprehensive Player/Stage v2 manual for beginners by Jennifer Owen]: For users of older Player and Stage 2.x releases
+*[http://playerstage.sourceforge.net/doc/Player-svn/player/group__tutorial__migrating__drivers.html Migrating drivers from Player 1.6 to 2.0]
+
+==Using Stage==
+*[[Writing world files]]: How to write Stage world files to set up a simulation
+
+==Developing with Player==
+*[[Player and CMake]]: How to integrate Player into a CMake project
+*[[Player and Automake]]: How to integrate Player into an Automake project
+
+=== Drivers ===
+*[[Compiling Player 3 clients and plugins]]: Instructions on how to use CMake to build client programs and plugin drivers and interfaces
+*[[Adding drivers to Player 3]]: How to add a driver to the Player 3 source tree, and how to submit it to the Player project
+*[[Writing a Player interface]]: How to create your own Player plugin interface, and add an interface to Player
+*[[Writing a Player driver]]: How to create your own Player plugin driver
+*[[Driver Capabilities]]: How to handle and query for driver capabilities
+*[[Driver Properties]]: How to implement, get, and set driver properties
+
+=== Troubleshooting ===
+*[[Debugging with GDB]]: Overview of how to track down memory errors with GNU gdb
+
+=== PlayerC Clients ===
+*[http://playerstage.sourceforge.net/doc/Player-svn/player/group__player__clientlib__libplayerc.html PlayerC Client Library API Reference]
+
+=== PlayerC++ Clients ===
+*[http://playerstage.sourceforge.net/doc/Player-svn/player/group__player__clientlib__cplusplus.html PlayerC++ Client Library API Reference]
+
+=== PlayerC Python Clients ===
+*[http://playerstage.sourceforge.net/doc/Player-svn/player/group__player__clientlib__libplayerc__py.html PlayerC Python Client Library API Reference]
+
+=== PlayerC++ Python Clients ===
+
+=== Player Ruby Clients ===
+
+=== Player MATLAB/Octave Clients ===
+
+==Developing with Stage==
+*[[Stage Controllers]]: How to write your own Stage Controller
+
+==External Tutorials==
+A collection point for useful external tutorials.
+*[http://cgi.cse.unsw.edu.au/~cs4411/wiki/index.php?title=Writing_player_drivers    UNSW COMP4411 Tutorial]
+*[http://www.ki.inf.tu-dresden.de/~wiki/Robotics/Creatures/PlayerTutorial.pdf  Player Tutorial] - Block diagrams give a Player overview.
+*[http://robotics.usc.edu/~nkoenig/stage_gazebo_tutorial.ppt Stage/Gazebo Overview] - Block diagrams give a good Stage/Gazebo overview.
+*[http://www.cprince.com/PubRes/Gazebo Gazebo 0.7 tutorial] - Details of basic Gazebo usage & programmatic access.
+*[http://www.psurobotics.org/wiki/index.php?title=Writing_a_Player_Plugin Writing a Player Plugin] - Walkthrough on writing your own Player plugin driver for Player 2.x and 3.x.
+
+
+*Several tutorials can be found in the [http://playerstage.sourceforge.net/doc/Player-svn/player/group__tutorials.html tutorials section of the Player manual]
+
+
+[[Category:Documentation]]
