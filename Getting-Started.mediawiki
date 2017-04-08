@@ -62,6 +62,3 @@ After checking that you can subscribe (connect to) to any device and control the
 Now is time to do something useful with your robot.
 
 The easiest way to develop a program for Player is using the [[PlayerClientLibraries| client libraries]] of the language best suits you. To know more about how to program an application for the Player server, see the [http://playerstage.sourceforge.net/doc/Player-svn/player/ Manual for player].
-
-
-[[Category:Documentation]]
