@@ -2,7 +2,7 @@ How to write, compile, and load plugin driver.
 
 The are two distinct type of drivers in Player:
 
-*'''Static''' drivers have their code in the main Player distribution, and are statically linked into the server. Generally speaking, such drivers will <span class="plainlinks">[http://erinazar.org/ <span style="color:black;font-weight:normal; text-decoration:none!important; background:none!important; text-decoration:none;">erin azar</span>] be added by the lead developers.
+*'''Static''' drivers have their code in the main Player distribution, and are statically linked into the server. Generally speaking, such drivers will be added by the lead developers.
 *'''Plugin''' drivers are shared objects that are loaded at runtime (like loadable modules in the Linux kernel). They are the recommended method for all new, experimental or third party drivers.
 
 Plugin drivers have serveral advantanges over their static counterparts:
