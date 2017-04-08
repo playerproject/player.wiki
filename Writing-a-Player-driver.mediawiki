@@ -1,0 +1,208 @@
+How to write, compile, and load plugin driver.
+
+The are two distinct type of drivers in Player:
+
+*'''Static''' drivers have their code in the main Player distribution, and are statically linked into the server. Generally speaking, such drivers will <span class="plainlinks">[http://erinazar.org/ <span style="color:black;font-weight:normal; text-decoration:none!important; background:none!important; text-decoration:none;">erin azar</span>] be added by the lead developers.
+*'''Plugin''' drivers are shared objects that are loaded at runtime (like loadable modules in the Linux kernel). They are the recommended method for all new, experimental or third party drivers.
+
+Plugin drivers have serveral advantanges over their static counterparts:
+
+*They are easier to build (no mucking about with CMake, or digging about in the server internals).
+*They permit rapid development and a much faster code/compile/test cycle (the server does not need to be recompiled/relinked when the driver changes).
+*Code can be maintained in a separate source repository. This is particularly useful for users with funky one-off drivers that belong with the rest of their code, data, papers, etc (and not in the Player source tree).
+
+
+This document describes the process for creating new plugin drivers. It assumes you are familiar with C++, class inheritance, and thread programming.
+
+==A plugin driver example==
+
+Before you start, you may want to inspect a basic sample driver (and perhaps reference it later.)  Sample code for a very basic plugin driver is provided in the examples directory; for a default install, this will be:
+<pre>
+/usr/local/share/player/examples/plugins/exampledriver/
+</pre>
+
+Copy the files from this directory into a new directory somewhere on your disk. Try building the example:
+
+<pre>
+$ mkdir build
+$ cd build
+$ cmake ..
+$ make
+</pre>
+
+This produces a plugin driver named exampledriver.so. You can test the model using the included configuration file:
+
+<pre>
+$ player ./example.cfg
+</pre>
+
+The driver block in the config file has an additional field plugin specifying the path to the plugin, i.e.,:
+
+<pre>
+driver
+(
+  name "exampledriver"
+  plugin "exampledriver.so"
+  provides ["position:0"] 
+  ...
+)
+</pre>
+
+==Writing a simple driver==
+
+The first step in creating a new driver is to decide which interface it will support. The existing interfaces are described in the Interface specifications section, and their various message structures and constants are defined in player.h. Although you can create a new interface, you should try to fit your driver to an existing interface, of which there are many. By deciding to support an existing interface, you'll have less work to do in the server, and will likely have instant client support for your driver in several languages.
+
+To create a new driver, you should create a new class for the driver, which should inherit from the Driver class. This base class defines a standard API, part of which the new driver must implement (other parts it may choose to override). We now describe the salient aspects of the Driver class.
+
+===The constructor===
+
+Simple drivers will use the following Driver constructor:
+
+<pre>
+Driver::ThreadedDriver(ConfigFile *cf, int section, int interface, uint8_t access,
+               size_t datasize, size_t commandsize, 
+               size_t reqqueuelen, size_t repqueuelen);
+</pre>
+
+This constructor will establish the buffers and queues that allow the Player server to interface with the driver. The preamble for the example driver, for example, looks like this:
+
+<pre>
+ExampleDriver::ExampleDriver(ConfigFile* cf, int section)
+    : ThreadedDriver(cf, section, PLAYER_POSITION_CODE, PLAYER_ALL_MODE,
+             sizeof(player_position_data_t), sizeof(player_position_cmd_t), 10, 10)
+{
+ ...
+}
+</pre>
+
+The preamble indicates that this driver:
+
+*Supports the position interface (indicated by PLAYER_POSITION_CODE);
+*Allows read/write access from clients (PLAYER_ALL_MODE);
+*Has a data buffer large enough to accomodate a standard position interface data packet (sizeof(player_position_data_t));
+*Has a command buffer large enough to accomodate a standard position interface command packet (sizeof(player_position_cmd_t));
+*Can queue up to 10 incoming configuration requests and 10 outgoing configuration replies.
+
+The cf and section parameters are passed in by the server; these values to access driver-specific options stored in the Player configuration file. Thus, for example, the driver constructor can read the value of some setting "foo":
+<pre>
+this->foop = cf->ReadInt(section, "foo", 0);
+</pre>
+
+This might be the serial port from which to read data, for example. See the ConfigFile documentation for the various kinds of options that can be read from the configuration file.
+
+===MainSetup()===
+
+When the first client subscribes to a driver, the driver's MainSetup() method is called; every driver must implement this method. The Setup() method generally does two things:
+
+*Do some device-specific initialization (e.g., open a serial port).
+*Start the driver thread using Driver::StartThread().
+
+Player is a multi-threaded application, with most drivers running in their own thread; this makes it particularly easy to write drivers that read/write data from serial ports, network sockets, disk files and so on.
+
+After initialization, MainSetup() should return either zero to indicate that the device was successfully setup, or non-zero to indicate that setup failed (the latter will cause Player to terminate).
+
+===MainQuit()===
+
+When the last client unsubscribes from a device, the driver's Shutdown() method is called; every driver must implement this method. The MainQuit() method generally does two things:
+
+*Stop the driver thread using Driver::StopThread().
+*Do some device-specific finalization (e.g., close a serial port).
+
+Note that the ordering is important here: we must shut down the driver thread before we release the resources it is using; to this end, Driver::StopThread() will tell the driver thread to quit, and wait until it exits before returning.
+
+MainQuit() is a void function, and doesn't have to return anything about the status of its shutdown attempt.
+
+===Main()===
+
+The Driver::Startup() method will result in the creation of a new thread of control, which will immediately call Driver::Main(). Every driver must this overload this method. The overloaded Main() method is generally responsible for translating between some device-specific API and the standard Player interfaces. The basic steps are as follows:
+
+For incoming data:
+*Read data from some external device (over a serial port, for example).
+*Massage the data into one of the Player interface data structures.
+*Write the data to the Player server using Driver::Publish().
+For outgoing data (commands):
+*Read commands from the Player server using Driver::ProcessMessage().
+*Massage the command into a device specific format.
+*Write the command to the external device.
+The Driver::Publish() and Driver::ProcessMessage() methods manage all of the buffering and locking required to synchronize the driver and server threads.
+
+The overloaded Main() method is also responsible for handling any configuration request sent to the driver; the basic steps are as follows:
+
+*Check for a new request using Driver::ProcessMessage().
+*Do whatever needs to be done for this request.
+*Send a response using Driver::Publish().
+
+Note that your driver must respond, one way or another, to each and every request. Failing to respond to requests will cause client programs to "hang" when talking to the driver.
+
+The overloaded Main() must also be capable of graceful termination (i.e., the function should exit cleanly when the user kills the server). This can be achieved by calling pthread_testcancel() from within the main loop. This function checks to see if the driver thread should terminate, and if so, immediately exits Main(). If additional cleanup is required, drivers can also overload Driver::MainQuit(), which is guaranteed to be called on thread termination.
+
+===Instantiation===
+
+In order to instantiate a driver, the Player server needs to know two things:
+
+*The driver's name (as it will appear in the configuration file).
+*The driver's factory function (used to create a new instance of the driver). The factory function will generally look something like this:
+
+<pre>
+Driver* ExampleDriver_Init(ConfigFile* cf, int section)
+{
+  return ((Driver*) (new ExampleDriver(cf, section)));
+}
+</pre>
+
+Note that this function may be called multiple times: once for each occurance of the driver name in the configuration file.
+
+Each driver must register itself with the server using the DriverTable::AddDriver(), providing the driver name and factory function. Drivers must therefore define a registration function as follows:
+
+<pre>
+void ExampleDriver_Register(DriverTable* table)
+{
+  table->AddDriver("exampledriver", ExampleDriver_Init);
+}
+</pre>
+
+This function must be called exactly once, on program startup. For plugin drivers, this can be achieved by defining an initialization function for the shared object:
+
+<pre>
+extern "C" 
+{
+  int player_driver_init(DriverTable* table)
+  {
+    ExampleDriver_Register(table);
+    return 0;
+  }
+}
+</pre>
+
+This function will be called when the shared object is loaded, before any drivers are instantiated. The extern "C" block is used to prevent C++ name mangling of the intialization function.
+
+==Building the shared library==
+
+The example driver includes a CMakeLists.txt file set up for building the driver's shared objects. The process for building a plugin driver with CMake is very much like the process for building and installing Player. From within your source directory, try:
+
+<pre>
+$ mkdir build
+$ cd build
+$ cmake ..
+$ make
+</pre>
+
+The build directory should now contain exampledriver.so built from the C++ source. Note that if your plugin driver file is in a separate directory than your Player configuration file, you may have to edit the config file to reflect the path to the plugin.  The above example assumes you're using the CMakeLists.txt from the example driver directory.  If you would like to customize the build scripts for your driver, you may want to reference [[Compiling Player 3 clients and plugins]].
+
+CMake is the preferred method for building Player plugins, but plugin drivers are also easy to build manually from the command line. To skip the CMake steps and manually build a shared object, try:
+
+<pre>
+$ g++ -Wall -g3 -c exampledriver.cc
+$ g++ -shared -nostartfiles -o exampledriver.so exampledriver.o
+</pre>
+
+While the above method will probably work, it is recommended that you use pkg-config to get the compile flags; i.e.,
+
+<pre>
+$ g++ -Wall -g3 `pkg-config --cflags player` -c exampledriver.cc
+$ g++ -shared -nostartfiles -o exampledriver.so exampledriver.o
+</pre>
+
+== Further Reading ==
+*[http://www.control.aau.dk/~tb/wiki/index.php/Developing_a_plug-in_driver_for_Player Developing a plug-in driver for Player, control.aau.dk]
+*[http://psurobotics.org/wiki/index.php?title=Writing_a_Player_Plugin Writing a Player Plugin, psurobotics.org]
