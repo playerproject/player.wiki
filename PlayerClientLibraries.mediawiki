@@ -51,6 +51,6 @@ Please help to maintain this list!
 
 === Groups ===
 Also there are groups interested in translate Player headers and/or developing code in: 
-* [http://www.dotgnu.org/ DotGNU Portable .NET]. See [[DotGNU Player]]
+* [http://www.dotgnu.org/ DotGNU Portable .NET].
 * [http://www.freebasic.net/wiki/wikka.php?wakka=Player FreeBasic].
 * [http://en.wikipedia.org/wiki/Logo_(Programming_Language)  Logo].
