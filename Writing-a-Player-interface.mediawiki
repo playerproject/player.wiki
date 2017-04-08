@@ -140,7 +140,7 @@ In some situations, it may be desirable to add a static interface directly to Pl
 The file name should be 
 
 <pre>
-&lt;interface number&gt;_&lt;interface name&gt;.def
+<interface number>_<interface name>.def
 </pre>
 
 for example:
